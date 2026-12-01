@@ -318,10 +318,16 @@ export interface CoursesCourseResponse {
 
 export interface CoursesCourseSearchResult {
   crseID?: string;
+  div1?: boolean;
+  div2?: boolean;
+  div3?: boolean;
+  dpe?: boolean;
   lastOffered?: CoursesCourseTermRef;
   listings?: Array<CoursesListingResponse>;
+  qfr?: boolean;
   terms?: Array<CoursesCourseTermRef>;
   title?: string;
+  wac?: boolean;
 }
 
 export interface CoursesCourseStatsResponse {
