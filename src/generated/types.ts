@@ -192,6 +192,394 @@ export interface BulletinUpdateRideParams {
   offer?: boolean;
 }
 
+export interface CoursesAddMyCourseRequest {
+  classNbrs?: Array<number>;
+  crseID: string;
+  hidden?: boolean;
+  strm?: number;
+}
+
+export interface CoursesAreaResponse {
+  abbreviation?: string;
+  attributes?: Array<CoursesAttributeResponse>;
+  catalogKind?: string;
+  catalogSubjects?: Array<string>;
+  catalogURL?: string;
+  curriculumPDFURL?: string;
+  description?: string;
+  id?: number;
+  name?: string;
+  websiteURL?: string;
+}
+
+export interface CoursesAttributeResponse {
+  area?: string;
+  code?: string;
+  kind?: string;
+  name?: string;
+}
+
+export interface CoursesCanonicalListingResponse {
+  code?: string;
+  firstValidYear?: number;
+  lastValidYear?: number;
+  letter?: string;
+  number?: number;
+  subject?: string;
+}
+
+export interface CoursesCodeDistributions {
+  code?: string;
+  div1?: boolean;
+  div2?: boolean;
+  div3?: boolean;
+  dpe?: boolean;
+  qfr?: boolean;
+  wac?: boolean;
+}
+
+export interface CoursesCourseFactrakResponse {
+  crseID?: string;
+  currentRecommends?: number;
+  currentReviews?: number;
+  recommends?: number;
+  reviews?: number;
+}
+
+export interface CoursesCourseHistoryEntry {
+  instructors?: Array<CoursesInstructorResponse>;
+  label?: string;
+  source?: string;
+  status?: string;
+  strm?: number;
+  title?: string;
+}
+
+export interface CoursesCourseInSemesterResponse {
+  attributes?: Array<string>;
+  byCode?: Array<CoursesCodeDistributions>;
+  campus?: string;
+  classFormat?: string;
+  components?: string;
+  crseID?: string;
+  departmentNotes?: string;
+  description?: string;
+  div1?: boolean;
+  div2?: boolean;
+  div3?: boolean;
+  dpe?: boolean;
+  dpeNotes?: string;
+  enrollmentPreferences?: string;
+  extraInfo?: string;
+  fifthCourse?: boolean;
+  gradingBasis?: string;
+  gradingBasisDesc?: string;
+  listings?: Array<CoursesListingResponse>;
+  materialFee?: string;
+  passFail?: boolean;
+  prereqs?: string;
+  qfr?: boolean;
+  qfrNotes?: string;
+  requirementsEvaluation?: string;
+  sections?: Array<CoursesSectionResponse>;
+  shortDescription?: string;
+  source?: string;
+  status?: string;
+  strm?: number;
+  term?: CoursesTermResponse;
+  title?: string;
+  units?: string;
+  wac?: boolean;
+  wacNotes?: string;
+}
+
+export interface CoursesCourseQuestionStats {
+  count?: number;
+  department?: Array<number>;
+  percent?: boolean;
+  question?: string;
+  value?: number;
+}
+
+export interface CoursesCourseRelatedResponse {
+  attributes?: Array<CoursesRelatedAttributeResponse>;
+  professors?: Array<CoursesRelatedProfessorResponse>;
+  strm?: number;
+}
+
+export interface CoursesCourseResponse {
+  crseID?: string;
+  description?: string;
+  history?: Array<CoursesCourseHistoryEntry>;
+  listings?: Array<CoursesCanonicalListingResponse>;
+  professors?: Array<CoursesInstructorResponse>;
+  title?: string;
+}
+
+export interface CoursesCourseSearchResult {
+  crseID?: string;
+  lastOffered?: CoursesCourseTermRef;
+  listings?: Array<CoursesListingResponse>;
+  terms?: Array<CoursesCourseTermRef>;
+  title?: string;
+}
+
+export interface CoursesCourseStatsResponse {
+  department?: string;
+  questions?: Array<CoursesCourseQuestionStats>;
+}
+
+export interface CoursesCourseTermRef {
+  label?: string;
+  source?: string;
+  status?: string;
+  strm?: number;
+}
+
+export interface CoursesDistributionsResponse {
+  earned?: CoursesPlanDistributions;
+  needed?: CoursesPlanDistributions;
+  withPlanned?: CoursesPlanDistributions;
+}
+
+export interface CoursesImportTranscriptRequest {
+  courses: Array<CoursesTranscriptCourseRef>;
+}
+
+export interface CoursesImportTranscriptResponse {
+  added?: number;
+  kept?: number;
+  removed?: number;
+  reviewed?: number;
+  through?: number;
+}
+
+export interface CoursesInstructorResponse {
+  name?: string;
+  userID?: number;
+}
+
+export interface CoursesLinkMyReviewRequest {
+  classNbr: number;
+  strm: number;
+}
+
+export interface CoursesListingResponse {
+  code?: string;
+  letter?: string;
+  number?: number;
+  subject?: string;
+}
+
+export interface CoursesMeetingResponse {
+  days?: string;
+  end?: string;
+  facility?: string;
+  start?: string;
+}
+
+export interface CoursesMyCourseResponse {
+  components?: Array<string>;
+  crseID?: string;
+  div1?: boolean;
+  div2?: boolean;
+  div3?: boolean;
+  dpe?: boolean;
+  hasReview?: boolean;
+  hidden?: boolean;
+  id?: number;
+  listings?: Array<CoursesListingResponse>;
+  missingComponents?: Array<string>;
+  qfr?: boolean;
+  sections?: Array<CoursesSectionResponse>;
+  term?: any;
+  title?: string;
+  wac?: boolean;
+}
+
+export interface CoursesMyReviewResponse {
+  comment?: string;
+  course?: string;
+  courseLinkVerificationSource?: string;
+  createdTime?: string;
+  crseID?: string;
+  id?: number;
+  linked?: any;
+  professor?: string;
+  professorID?: number;
+  semester?: string;
+  suggestions?: Array<CoursesReviewSectionRef>;
+  wouldRecommendCourse?: boolean;
+  wouldTakeAnother?: boolean;
+}
+
+export interface CoursesPlanDistributions {
+  div1?: number;
+  div2?: number;
+  div3?: number;
+  dpe?: number;
+  qfr?: number;
+  ws?: number;
+}
+
+export interface CoursesProfessorCourseResponse {
+  crseID?: string;
+  lastTaught?: any;
+  listings?: Array<CoursesListingResponse>;
+  reviews?: number;
+  terms?: Array<CoursesCourseTermRef>;
+  termsTaught?: number;
+  title?: string;
+}
+
+export interface CoursesProfessorQuestionStats {
+  count?: number;
+  department?: Array<number>;
+  percent?: boolean;
+  question?: string;
+  terms?: Array<CoursesProfessorTermStat>;
+  value?: number;
+}
+
+export interface CoursesProfessorResponse {
+  atWilliams?: boolean;
+  courses?: Array<CoursesProfessorCourseResponse>;
+  department?: string;
+  id?: number;
+  name?: string;
+  office?: string;
+  teachingThisYear?: boolean;
+  title?: string;
+  unixID?: string;
+}
+
+export interface CoursesProfessorStatsResponse {
+  department?: string;
+  questions?: Array<CoursesProfessorQuestionStats>;
+}
+
+export interface CoursesProfessorSummaryResponse {
+  atWilliams?: boolean;
+  department?: string;
+  id?: number;
+  name?: string;
+  teachingThisYear?: boolean;
+  title?: string;
+  unixID?: string;
+}
+
+export interface CoursesProfessorTermStat {
+  count?: number;
+  label?: string;
+  strm?: number;
+  value?: number;
+}
+
+export interface CoursesRelatedAttributeResponse {
+  code?: string;
+  courses?: Array<CoursesTermCourseResponse>;
+}
+
+export interface CoursesRelatedProfessorResponse {
+  courses?: Array<CoursesProfessorCourseResponse>;
+  instructor?: CoursesInstructorResponse;
+}
+
+export interface CoursesReviewSectionRef {
+  classNbr?: number;
+  code?: string;
+  component?: string;
+  crseID?: string;
+  meetings?: Array<CoursesMeetingResponse>;
+  section?: string;
+  strm?: number;
+  termLabel?: string;
+  title?: string;
+}
+
+export interface CoursesSectionResponse {
+  classNbr?: number;
+  code?: string;
+  component?: string;
+  consent?: string;
+  enrollmentLimit?: number;
+  expectedEnrollment?: number;
+  instructors?: Array<CoursesInstructorResponse>;
+  meetings?: Array<CoursesMeetingResponse>;
+  section?: string;
+  status?: string;
+}
+
+export interface CoursesTermCatalogResponse {
+  courses?: Array<CoursesTermCourseResponse>;
+  term?: CoursesTermResponse;
+}
+
+export interface CoursesTermCourseResponse {
+  attributes?: Array<string>;
+  byCode?: Array<CoursesCodeDistributions>;
+  campus?: string;
+  classFormat?: string;
+  components?: string;
+  crseID?: string;
+  description?: string;
+  div1?: boolean;
+  div2?: boolean;
+  div3?: boolean;
+  dpe?: boolean;
+  fifthCourse?: boolean;
+  gradingBasis?: string;
+  gradingBasisDesc?: string;
+  listings?: Array<CoursesListingResponse>;
+  passFail?: boolean;
+  qfr?: boolean;
+  sections?: Array<CoursesSectionResponse>;
+  shortDescription?: string;
+  source?: string;
+  status?: string;
+  strm?: number;
+  title?: string;
+  units?: string;
+  wac?: boolean;
+}
+
+export interface CoursesTermResponse {
+  courseCount?: number;
+  current?: boolean;
+  label?: string;
+  strm?: number;
+  term?: string;
+  year?: number;
+}
+
+export interface CoursesTranscriptCourseRef {
+  crseID: string;
+  strm: number;
+}
+
+export interface CoursesTranscriptPreviewResponse {
+  format?: string;
+  remove?: Array<CoursesMyCourseResponse>;
+  reviewed?: Array<CoursesMyCourseResponse>;
+  rows?: Array<CoursesTranscriptRow>;
+  through?: number;
+}
+
+export interface CoursesTranscriptRow {
+  catalogTitle?: string;
+  code?: string;
+  crseID?: string;
+  status?: string;
+  strm?: number;
+  termLabel?: string;
+  title?: string;
+}
+
+export interface CoursesUpdateMyCourseRequest {
+  classNbrs?: Array<number>;
+  hidden?: boolean;
+}
+
 export interface DormtrakDormRoomPhotoInfo {
   dormRoomId?: number;
   name?: string;
@@ -244,9 +632,20 @@ export interface FactrakAgreementUpdateParams {
   agree?: boolean;
 }
 
+export interface FactrakDeficitExemptionCreateParams {
+  reason: string;
+}
+
+export interface FactrakDeficitExemptionCreatedResponse {
+  id?: number;
+  semesterSeason?: string;
+  semesterYear?: number;
+}
+
 export interface FactrakSurveyCreateParams {
   approachability?: number;
   areaOfStudyAbbreviation?: string;
+  classNbr?: number;
   comment: string;
   courseFormat?: string;
   courseID?: number;
@@ -257,10 +656,11 @@ export interface FactrakSurveyCreateParams {
   leadLecture?: number;
   mentalHealthSupport?: number;
   outsideHelpfulness?: number;
-  professorID: number;
+  professorID?: number;
   promoteDiscussion?: number;
   semesterSeason?: string;
   semesterYear?: number;
+  strm?: number;
   wouldRecommendCourse?: boolean;
   wouldTakeAnother?: boolean;
 }
@@ -340,12 +740,17 @@ export interface IdentityCredentials {
 
 export interface ModelsAreaOfStudy {
   abbreviation?: string;
+  catalogKind?: string;
+  catalogURL?: string;
   courses?: Array<ModelsCourse>;
+  curriculumPDFURL?: string;
   department?: ModelsDepartment;
   departmentID?: number;
+  description?: string;
   id?: number;
   name?: string;
   professors?: Array<ModelsUser>;
+  websiteURL?: string;
 }
 
 export interface ModelsBannedUser {
@@ -478,6 +883,115 @@ export interface ModelsCourse {
   id?: number;
   number?: string;
   professors?: Array<ModelsUser>;
+}
+
+export interface ModelsCourseCanonical {
+  coursesInSemester?: Array<ModelsCourseInSemester>;
+  crseID?: string;
+  description?: string;
+  id?: number;
+  listings?: Array<ModelsCourseListing>;
+  offerings?: Array<ModelsCourseOffering>;
+  title?: string;
+}
+
+export interface ModelsCourseInSemester {
+  attributes?: string;
+  campus?: string;
+  classFormat?: string;
+  components?: string;
+  courseCanonical?: ModelsCourseCanonical;
+  courseCanonicalID?: number;
+  departmentNotes?: string;
+  description?: string;
+  div1?: boolean;
+  div2?: boolean;
+  div3?: boolean;
+  dpe?: boolean;
+  dpeNotes?: string;
+  enrollmentPreferences?: string;
+  extraInfo?: string;
+  gradingBasis?: string;
+  id?: number;
+  materialFee?: string;
+  offerings?: Array<ModelsCourseOffering>;
+  prereqs?: string;
+  qfr?: boolean;
+  qfrNotes?: string;
+  requirementsEvaluation?: string;
+  shortDescription?: string;
+  source?: string;
+  status?: string;
+  strm?: number;
+  term?: string;
+  title?: string;
+  units?: string;
+  wac?: boolean;
+  wacNotes?: string;
+  year?: number;
+}
+
+export interface ModelsCourseListing {
+  courseCanonical?: ModelsCourseCanonical;
+  courseCanonicalID?: number;
+  firstValidYear?: number;
+  id?: number;
+  lastValidYear?: number;
+  letter?: string;
+  number?: number;
+  subject?: string;
+}
+
+export interface ModelsCourseOffering {
+  attributes?: string;
+  catalogLetter?: string;
+  catalogNumber?: number;
+  classNbr?: number;
+  component?: string;
+  consent?: string;
+  courseCanonical?: ModelsCourseCanonical;
+  courseCanonicalID?: number;
+  courseInSemester?: ModelsCourseInSemester;
+  courseInSemesterID?: number;
+  div1?: boolean;
+  div2?: boolean;
+  div3?: boolean;
+  dpe?: boolean;
+  enrollmentLimit?: number;
+  expectedEnrollment?: number;
+  id?: number;
+  instructors?: Array<ModelsCourseOfferingInstructor>;
+  meetings?: Array<ModelsCourseOfferingMeeting>;
+  qfr?: boolean;
+  section?: string;
+  source?: string;
+  status?: string;
+  strm?: number;
+  subject?: string;
+  term?: string;
+  title?: string;
+  wac?: boolean;
+  year?: number;
+}
+
+export interface ModelsCourseOfferingInstructor {
+  id?: number;
+  nameAsListed?: string;
+  offering?: ModelsCourseOffering;
+  offeringID?: number;
+  unixID?: string;
+  user?: ModelsUser;
+  userID?: number;
+}
+
+export interface ModelsCourseOfferingMeeting {
+  days?: string;
+  end?: string;
+  facility?: string;
+  id?: number;
+  offering?: ModelsCourseOffering;
+  offeringID?: number;
+  start?: string;
 }
 
 export interface ModelsDepartment {
@@ -670,11 +1184,14 @@ export interface ModelsFactrakAgreement {
 export interface ModelsFactrakSurvey {
   agreements?: Array<ModelsFactrakAgreement>;
   approachability?: number;
+  canonicalCourse?: ModelsCourseCanonical;
+  canonicalCourseID?: number;
   clientAgreement?: boolean;
   comment?: string;
   course?: ModelsCourse;
   courseFormat?: string;
   courseID?: number;
+  courseLinkVerificationSource?: string;
   courseStimulating?: number;
   courseWorkload?: number;
   createdTime?: string;
@@ -683,6 +1200,8 @@ export interface ModelsFactrakSurvey {
   id?: number;
   leadLecture?: number;
   mentalHealthSupport?: number;
+  offering?: ModelsCourseOffering;
+  offeringID?: number;
   outsideHelpfulness?: number;
   professor?: ModelsUser;
   professorID?: number;
@@ -692,6 +1211,7 @@ export interface ModelsFactrakSurvey {
   totalAgree?: number;
   totalDisagree?: number;
   user?: ModelsUser;
+  userCourseID?: number;
   userID?: number;
   wouldRecommendCourse?: boolean;
   wouldTakeAnother?: boolean;

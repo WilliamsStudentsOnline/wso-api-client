@@ -4,6 +4,8 @@ import { API, APIResponse } from '../../api';
 import {
   FactrakAgreementCreateParams,
   FactrakAgreementUpdateParams,
+  FactrakDeficitExemptionCreateParams,
+  FactrakDeficitExemptionCreatedResponse,
   FactrakSurveyCreateParams,
   FactrakSurveyUpdateParams,
   ModelsAreaOfStudy,
@@ -20,6 +22,12 @@ export class FactrakService {
 
   constructor(api: API) {
     this.api = api;
+  }
+
+  async createDeficitExemption(createParams: FactrakDeficitExemptionCreateParams): Promise<APIResponse<FactrakDeficitExemptionCreatedResponse>> {
+    return this.api.request('post', `/api/v2/factrak/deficit/exemptions`, {
+      data: createParams,
+    });
   }
 
   async createSurvey(createParams: FactrakSurveyCreateParams): Promise<APIResponse<ModelsFactrakSurvey>> {
