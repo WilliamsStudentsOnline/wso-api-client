@@ -15,6 +15,7 @@ import { GoodrichService } from './services/goodrich';
 import { BooktrakService } from './services/booktrak';
 import { BannerService } from './services/banner';
 import { AdminService } from './services/admin';
+import { CoursesService } from './services/courses';
 import { BoardService } from './services/board';
 import { WcfmService } from './services/wcfm';
 
@@ -28,6 +29,7 @@ export class WSO {
   private _booktrak: BooktrakService;
   private _bulletin: BulletinService;
   private _chat: ChatService;
+  private _courses: CoursesService;
   private _dormtrak: DormtrakService;
   private _ephcatch: EphcatchService;
   private _factrak: FactrakService;
@@ -45,6 +47,7 @@ export class WSO {
     this._auth = new AuthService(api);
     this._autocomplete = new AutocompleteService(api);
     this._banner = new BannerService(api);
+    this._courses = new CoursesService(api);
     this._board = new BoardService(api);
     this._bulletin = new BulletinService(api);
     this._booktrak = new BooktrakService(api);
@@ -103,6 +106,10 @@ export class WSO {
 
   get bannerService(): BannerService {
     return this._banner;
+  }
+
+  get coursesService(): CoursesService {
+    return this._courses;
   }
 
   get boardService(): BoardService {
