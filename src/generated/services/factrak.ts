@@ -6,6 +6,7 @@ import {
   FactrakAgreementUpdateParams,
   FactrakDeficitExemptionCreateParams,
   FactrakDeficitExemptionCreatedResponse,
+  FactrakDeficitExemptionStatusResponse,
   FactrakSurveyCreateParams,
   FactrakSurveyUpdateParams,
   ModelsAreaOfStudy,
@@ -72,6 +73,10 @@ export class FactrakService {
     return this.api.request('get', `/api/v2/factrak/courses/${courseID}/ratings`, {
       params: params,
     });
+  }
+
+  async getCurrentDeficitExemption(): Promise<APIResponse<FactrakDeficitExemptionStatusResponse>> {
+    return this.api.request('get', `/api/v2/factrak/deficit/exemptions/current`);
   }
 
   async getDepartment(departmentID: number): Promise<APIResponse<ModelsDepartment>> {

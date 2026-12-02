@@ -648,6 +648,10 @@ export interface FactrakDeficitExemptionCreatedResponse {
   semesterYear?: number;
 }
 
+export interface FactrakDeficitExemptionStatusResponse {
+  requested?: boolean;
+}
+
 export interface FactrakSurveyCreateParams {
   approachability?: number;
   areaOfStudyAbbreviation?: string;
