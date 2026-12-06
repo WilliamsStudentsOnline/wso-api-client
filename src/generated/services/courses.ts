@@ -169,6 +169,15 @@ export class CoursesService {
     return this.api.request('get', `/api/v2/courses/mine/reviews`);
   }
 
+  async listRecentReviews(params?: {
+    limit?: number;
+    offset?: number;
+  }): Promise<APIResponse<Array<ModelsFactrakSurvey>>> {
+    return this.api.request('get', `/api/v2/courses/reviews`, {
+      params: params,
+    });
+  }
+
   async previewMyTranscript(file: Blob | File | string): Promise<APIResponse<CoursesTranscriptPreviewResponse>> {
     const formData = new FormData();
     formData.append('file', file as any);
