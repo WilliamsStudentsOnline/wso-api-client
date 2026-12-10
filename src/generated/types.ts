@@ -552,7 +552,10 @@ export interface CoursesTermCourseResponse {
 export interface CoursesTermResponse {
   courseCount?: number;
   current?: boolean;
+  endDate?: string;
   label?: string;
+  skipDates?: Array<string>;
+  startDate?: string;
   strm?: number;
   term?: string;
   year?: number;
