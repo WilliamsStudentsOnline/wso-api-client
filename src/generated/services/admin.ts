@@ -92,6 +92,7 @@ export class AdminService {
 
   async listFeedback(params?: {
     priority?: string;
+    active?: boolean;
     offset?: number;
     limit?: number;
     preload?: Array<string>;
