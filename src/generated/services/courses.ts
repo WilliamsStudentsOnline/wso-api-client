@@ -20,6 +20,8 @@ import {
   CoursesProfessorResponse,
   CoursesProfessorStatsResponse,
   CoursesProfessorSummaryResponse,
+  CoursesSchedulerStateRequest,
+  CoursesSchedulerStateResponse,
   CoursesTermCatalogResponse,
   CoursesTermResponse,
   CoursesTranscriptPreviewResponse,
@@ -113,6 +115,10 @@ export class CoursesService {
     return this.api.request('get', `/api/v2/courses/mine/distributions`);
   }
 
+  async getSchedulerState(): Promise<APIResponse<CoursesSchedulerStateResponse>> {
+    return this.api.request('get', `/api/v2/courses/mine/scheduler`);
+  }
+
   async importMyTranscript(body: CoursesImportTranscriptRequest): Promise<APIResponse<CoursesImportTranscriptResponse>> {
     return this.api.request('put', `/api/v2/courses/mine/transcript`, {
       data: body,
@@ -184,6 +190,12 @@ export class CoursesService {
     return this.api.request('post', `/api/v2/courses/mine/transcript/preview`, {
       data: formData,
       headers: { 'Content-Type': 'multipart/form-data' },
+    });
+  }
+
+  async putSchedulerState(body: CoursesSchedulerStateRequest): Promise<APIResponse<CoursesSchedulerStateResponse>> {
+    return this.api.request('put', `/api/v2/courses/mine/scheduler`, {
+      data: body,
     });
   }
 
