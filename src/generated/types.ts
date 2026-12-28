@@ -503,6 +503,15 @@ export interface CoursesReviewSectionRef {
   title?: string;
 }
 
+export interface CoursesSchedulerStateRequest {
+  state: Record<string, any>;
+}
+
+export interface CoursesSchedulerStateResponse {
+  state?: Record<string, any>;
+  updatedAt?: string;
+}
+
 export interface CoursesSectionResponse {
   classNbr?: number;
   code?: string;
