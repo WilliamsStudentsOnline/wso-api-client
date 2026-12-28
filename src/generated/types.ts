@@ -92,7 +92,9 @@ export interface BoardCreateReplyParams {
 
 export interface BoardCreateThreadParams {
   body: string;
+  book?: BoardThreadBookParams;
   endsAt?: string;
+  intent?: string;
   poll?: BoardCreateThreadPollParams;
   repliesEnabled?: boolean;
   resolved?: boolean;
@@ -102,13 +104,21 @@ export interface BoardCreateThreadParams {
   type: string;
 }
 
+export interface BoardThreadBookParams {
+  condition?: string;
+  isbn: string;
+}
+
 export interface BoardUpdateReplyParams {
   content?: string;
 }
 
 export interface BoardUpdateThreadParams {
   body?: string;
+  book?: BoardThreadBookParams;
   endsAt?: string;
+  intent?: string;
+  removeBook?: boolean;
   repliesEnabled?: boolean;
   resolved?: boolean;
   ride?: BoardCreateThreadRideParams;
@@ -809,11 +819,19 @@ export interface ModelsBoardPost {
   createdAt?: string;
   exUserName?: string;
   id?: number;
+  images?: Array<ModelsBoardPostImage>;
   isOP?: boolean;
   thread?: ModelsBoardThread;
   threadID?: number;
   user?: ModelsUser;
   userID?: number;
+}
+
+export interface ModelsBoardPostImage {
+  height?: number;
+  id?: number;
+  postID?: number;
+  width?: number;
 }
 
 export interface ModelsBoardRideInformation {
@@ -827,10 +845,13 @@ export interface ModelsBoardRideInformation {
 
 export interface ModelsBoardThread {
   body?: string;
+  book?: ModelsBoardThreadBook;
   createdAt?: string;
   endsAt?: string;
   exUserName?: string;
   id?: number;
+  imageCount?: number;
+  intent?: string;
   lastActive?: string;
   poll?: ModelsBoardPoll;
   posts?: Array<ModelsBoardPost>;
@@ -843,6 +864,14 @@ export interface ModelsBoardThread {
   type?: string;
   user?: ModelsUser;
   userID?: number;
+}
+
+export interface ModelsBoardThreadBook {
+  book?: ModelsBook;
+  bookID?: number;
+  condition?: string;
+  id?: number;
+  threadID?: number;
 }
 
 export interface ModelsBook {

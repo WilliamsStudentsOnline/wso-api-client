@@ -15,6 +15,7 @@ export class BoardService extends GeneratedBoardService {
     resolved?: boolean;
     offeringRide?: boolean;
     userID?: number;
+    bookID?: number;
   }): Promise<APIResponse<Array<ModelsBoardThread>>> {
     const { 'type[]': typeBracket, type, ...rest } = params || {};
     const types = type ?? typeBracket;
@@ -24,5 +25,20 @@ export class BoardService extends GeneratedBoardService {
         ...(types && types.length > 0 ? { type: types } : {}),
       },
     });
+  }
+
+  // Bytes of a board image; /pic needs the bearer token, so callers use an object URL
+  async getBoardImage(imageID: number): Promise<Blob> {
+    const token = await this.api.auth.getToken();
+    return this.api.api
+      .request<Blob>({
+        url: `/pic/board/${imageID}.jpg`,
+        headers: {
+          Authorization: `Bearer ${token.token}`,
+        },
+        responseType: 'blob',
+        validateStatus: (status: number) => status >= 200 && status < 300,
+      })
+      .then((response) => response.data);
   }
 }
